@@ -1,0 +1,156 @@
+/* The page around the chat. The chat styles itself and follows the OS color scheme on its own. */
+
+html,
+body,
+#root {
+	height: 100%;
+	margin: 0;
+}
+
+body {
+	font:
+		15px/1.5 system-ui,
+		sans-serif;
+	background: #f4f4f5;
+	color: #18181b;
+	color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+	body {
+		background: #09090b;
+		color: #f4f4f5;
+	}
+}
+
+.page {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	max-width: 48rem;
+	margin: 0 auto;
+}
+
+.title {
+	margin: 0;
+	padding: 16px;
+	font-size: 15px;
+	font-weight: 600;
+}
+
+/* The chat fills what the title leaves; the class lands on `.subako-chat`, so this wins as plain CSS. */
+.thread {
+	flex: 1 1 auto;
+	min-height: 0;
+	border-radius: 12px 12px 0 0;
+}
+
+.boot-error {
+	max-width: 480px;
+	margin: 80px auto;
+	color: #b91c1c;
+}
+
+/* The date_range widget: two date inputs side by side, in the form above the composer. */
+.date-range {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+
+.date-range label {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	font-size: 13px;
+}
+
+.date-range input {
+	font: inherit;
+	padding: 6px 8px;
+	border: 1px solid currentColor;
+	border-radius: 6px;
+	background: transparent;
+	color: inherit;
+}
+
+/* The place_picker widget: a map of the agent's candidates, and the same candidates as a list. */
+.place-picker {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.place-map {
+	height: 260px;
+	border-radius: 8px;
+	border: 1px solid #d4d4d8;
+}
+
+.place-pin {
+	display: grid;
+	place-items: center;
+	width: 28px;
+	height: 28px;
+	border-radius: 50%;
+	background: #fff;
+	border: 2px solid #2563eb;
+	color: #2563eb;
+	font: 600 13px/1 system-ui, sans-serif;
+	box-shadow: 0 1px 4px rgb(0 0 0 / 0.3);
+}
+
+.place-pin.picked {
+	background: #2563eb;
+	color: #fff;
+	transform: scale(1.15);
+}
+
+.place-list {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.place-list button {
+	display: flex;
+	gap: 8px;
+	width: 100%;
+	height: 100%;
+	padding: 8px 10px;
+	text-align: left;
+	font: inherit;
+	font-size: 13px;
+	color: inherit;
+	background: #fff;
+	border: 1px solid #d4d4d8;
+	border-radius: 8px;
+	cursor: pointer;
+}
+
+.place-list button[aria-pressed="true"] {
+	border-color: #2563eb;
+	box-shadow: 0 0 0 1px #2563eb;
+}
+
+.place-number {
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	background: #2563eb;
+	color: #fff;
+	font-size: 11px;
+	font-weight: 600;
+}
+
+.place-description {
+	display: block;
+	margin-top: 2px;
+	color: #71717a;
+}
